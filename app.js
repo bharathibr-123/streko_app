@@ -1216,7 +1216,7 @@ function renderMain(){
     </div>
 
     <div class="card flat" style="padding:14px 18px;margin-bottom:16px;text-align:center;font-size:15px;font-weight:600;letter-spacing:0.3px;color:var(--navy);">
-      Be Serious - No excuses - Stay Focused
+      Time Is Running • Dreams Are Waiting • Sacrifice Now • SHINE FOREVER 
     </div>
 
     <div style="position:relative;padding:14px 18px;margin:18px 0 24px;color:var(--ink);">
