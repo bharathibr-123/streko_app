@@ -830,8 +830,8 @@ let S = {
   habits: LS.get("streko_habits", { weekday: DEFAULT_WEEKDAY_HABITS, weekend: DEFAULT_WEEKEND_HABITS }),
   logs: LS.get("streko_logs", {}),
   thoughts: LS.get("streko_thoughts", {}),
-  dayModes: LS.get("streko_day_modes", {}),        // { "YYYY-MM-DD": "custom" } — missing means Default
-  customTasks: LS.get("streko_custom_tasks", {}),  // { "YYYY-MM-DD": [{id,name}] } — each Custom day has its own list
+  dayModes: LS.get("streko_day_modes", {}),        // { "YYYY-MM-DD": "college" | "holiday" } — missing means: Mon–Fri College, Sat/Sun Holiday ("custom" = old per-day lists)
+  customTasks: LS.get("streko_custom_tasks", {}),  // old per-day lists from before College/Holiday existed — kept so past days still show what they had
   editMode: false,
   viewDateKey: null,
   editingHabitId: null,
@@ -843,12 +843,19 @@ LS.del("streko_pin"); // PIN lock feature removed — clear any previously saved
 function getDayType(d){
   return isWeekendDate(d) ? "weekend" : "weekday";
 }
-/* Each day is either "default" (auto weekday/weekend list) or "custom" (its own task list).
-   Choosing Custom locks that day; every day starts as Default. */
-function getDayMode(key){ return S.dayModes[key] === "custom" ? "custom" : "default"; }
+/* Every day is a "college" day or a "holiday". Each one has ONE saved habit list that is reused
+   on every day of that type (College = the weekday list, Holiday = the weekend list), so nothing has
+   to be re-entered. Mon–Fri start as College and Sat/Sun as Holiday until you tap the other one.
+   "custom" only exists for old days saved before this change. */
+function getDayMode(key){
+  const m = S.dayModes[key];
+  if(m === "college" || m === "holiday" || m === "custom") return m;
+  return isWeekendDate(keyToDate(key)) ? "holiday" : "college";
+}
 function getTasksFor(key){
-  if(getDayMode(key) === "custom") return S.customTasks[key] || [];
-  return S.habits[getDayType(keyToDate(key))];
+  const mode = getDayMode(key);
+  if(mode === "custom") return S.customTasks[key] || [];
+  return mode === "holiday" ? S.habits.weekend : S.habits.weekday;
 }
 
 /* Draws a thought index without repeats until the whole pool has been used once,
@@ -920,7 +927,7 @@ function toggleHabit(key, habitId){
   saveLogs();
   render();
 }
-/* list = "weekday" | "weekend" (the Default lists) or "custom" (the viewed day's own list) */
+/* list = "weekday" (College) | "weekend" (Holiday) or "custom" (an old per-day list) */
 function updateList(list, fn){
   if(list === "custom"){
     const key = getViewKey();
@@ -962,17 +969,13 @@ function commitEdit(type, id){
   render();
 }
 function cancelEdit(){ S.editingHabitId = null; render(); }
-function chooseCustomToday(){
+function setDayMode(mode){
   const key = getViewKey();
-  if(!isDayOpen(key) || getDayMode(key) === "custom") return;
-  const which = key === todayKey ? "today" : "yesterday";
-  if(!confirm(`Switch ${which} to Custom?\n\nIt will be locked as a Custom day — you can't switch back to Default.`)) return;
-  S.dayModes = { ...S.dayModes, [key]: "custom" };
+  if(!isDayOpen(key) || S.dayModes[key] === mode) return;
+  S.dayModes = { ...S.dayModes, [key]: mode };
   saveDayModes();
-  S.editMode = false;
+  S.editingHabitId = null;
   render();
-  const el = document.getElementById("new-habit-input");
-  if(el) el.focus();
 }
 function toggleEditMode(){ S.editMode = !S.editMode; S.editingHabitId=null; render(); }
 function goToDateKey(key){ S.viewDateKey = key; S.editingHabitId = null; render(); }
@@ -1137,13 +1140,13 @@ function render(){
 }
 
 function renderMain(){
-  const todayIsCustom = getDayMode(todayKey) === "custom";
-
   const viewDate = getViewDate();
   const viewKey = getViewKey();
-  const viewIsCustom = getDayMode(viewKey) === "custom";
+  const viewMode = getDayMode(viewKey);
+  const viewIsCustom = viewMode === "custom";   // only old days saved before College/Holiday
   /* which list the add/rename/remove actions target for the viewed day */
-  const listId = viewIsCustom ? "custom" : getDayType(viewDate);
+  const listId = viewIsCustom ? "custom" : (viewMode === "holiday" ? "weekend" : "weekday");
+  const modeLabel = viewMode === "holiday" ? "🌴 Holiday" : (viewMode === "college" ? "🎓 College" : "Custom");
   const viewHabits = getTasksFor(viewKey);
   const viewDone = viewHabits.filter(h => S.logs[viewKey] && S.logs[viewKey][h.id]).length;
   const viewTotal = viewHabits.length;
@@ -1165,13 +1168,14 @@ function renderMain(){
     const d = new Date(S.viewMonth.year, S.viewMonth.month, day); d.setHours(0,0,0,0);
     const future = d > today;
     const key = dateKey(d);
-    const isCustomDay = getDayMode(key) === "custom";
+    const dayMode = getDayMode(key);
+    const isCustomDay = dayMode !== "college";   // hollow dot: Holiday (and old custom days)
     const set = getTasksFor(key);
     const log = S.logs[key] || {};
     const doneN = set.filter(h=>log[h.id]).length;
     const totalN = set.length;
     const dp = totalN ? Math.round((doneN/totalN)*100) : 0;
-    chartPts.push({ key, day, dp, future, label: `${d.toLocaleDateString("en-US",{weekday:"short", day:"numeric", month:"short"})} · ${isCustomDay?"Custom":"Default"} · ${dp}%` });
+    chartPts.push({ key, day, dp, future, label: `${d.toLocaleDateString("en-US",{weekday:"short", day:"numeric", month:"short"})} · ${dayMode==="holiday"?"Holiday":(dayMode==="college"?"College":"Custom")} · ${dp}%` });
     const x = cx(day-1), y = cy(dp);
     if(!future){
       linePts += `${x.toFixed(1)},${y.toFixed(1)} `;
@@ -1213,8 +1217,8 @@ function renderMain(){
     </svg>
     <div id="chart-readout" style="min-height:15px;margin-top:2px;text-align:center;font-size:11px;color:var(--ink-soft);"></div>
     <div style="display:flex;justify-content:center;gap:14px;font-size:10px;color:var(--ink-soft);margin-top:2px;">
-      <span><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--dot);border:1px solid var(--dot-edge);box-sizing:border-box;margin-right:4px;"></span>Default</span>
-      <span><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#fff;border:2px solid var(--dot);box-sizing:border-box;margin-right:4px;"></span>Custom</span>
+      <span><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--dot);border:1px solid var(--dot-edge);box-sizing:border-box;margin-right:4px;"></span>College</span>
+      <span><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#fff;border:2px solid var(--dot);box-sizing:border-box;margin-right:4px;"></span>Holiday</span>
     </div>`;
 
   let habitRows = "";
@@ -1305,8 +1309,11 @@ function renderMain(){
     <div>
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
         <div class="card" style="display:flex;gap:4px;padding:3px;align-items:center;">
-          <button ${(!dayLocked && !viewIsCustom) ? "" : "disabled"} style="border:none;border-radius:6px;padding:5px 12px;font-size:12px;font-weight:600;cursor:default;background:${!viewIsCustom?"var(--weekday-bg)":"transparent"};color:${!viewIsCustom?"var(--ink)":"#9AA3AD"};">${(!viewIsCustom && dayLocked)?"🔒 ":""}Default</button>
-          <button ${(!dayLocked && !viewIsCustom) ? `onclick="chooseCustomToday()"` : "disabled"} style="border:none;border-radius:6px;padding:5px 12px;font-size:12px;font-weight:600;cursor:${(!dayLocked && !viewIsCustom)?"pointer":"default"};background:${viewIsCustom?"var(--weekend-bg)":"transparent"};color:${viewIsCustom?"var(--ink)":((!dayLocked)?"var(--ink)":"#9AA3AD")};">${viewIsCustom?"🔒 ":""}Custom</button>
+          ${[["college","🎓 College","var(--weekday-bg)"],["holiday","🌴 Holiday","var(--weekend-bg)"]].map(([m, label, bg]) => {
+            const active = viewMode === m;
+            return `<button ${dayLocked ? "disabled" : `onclick="setDayMode('${m}')"`} style="border:none;border-radius:6px;padding:5px 12px;font-size:12px;font-weight:600;cursor:${dayLocked?"default":"pointer"};background:${active?bg:"transparent"};color:${(active || !dayLocked)?"var(--ink)":"#9AA3AD"};">${(active && dayLocked)?"🔒 ":""}${label}</button>`;
+          }).join("")}
+          ${viewIsCustom ? `<span style="padding:5px 10px;font-size:12px;font-weight:600;background:var(--weekend-bg);border-radius:6px;">${dayLocked?"🔒 ":""}Custom</span>` : ""}
         </div>
         <button class="btn" onclick="toggleEditMode()" style="${S.editMode?"border-color:var(--navy);background:var(--weekday-bg);":""}font-weight:600;">✏️ ${S.editMode?"Editing habits: on":"Editing habits: off"}</button>
       </div>
@@ -1323,11 +1330,11 @@ function renderMain(){
       </div>
 
       <div style="font-size:13px;font-weight:600;color:var(--ink-soft);margin-bottom:8px;">
-        ${isViewingToday()?"Today's habits":esc(viewDateLabel)}${(viewKey===yesterdayKey && graceOpen())?` <span>· open until 2 AM</span>`:""} — ${viewDone} of ${viewTotal} · ${viewPct}%
+        ${isViewingToday()?"Today's habits":esc(viewDateLabel)} · ${modeLabel}${(viewKey===yesterdayKey && graceOpen())?` <span>· open until 2 AM</span>`:""} — ${viewDone} of ${viewTotal} · ${viewPct}%
       </div>
 
       <div class="card flat" style="overflow:hidden;">
-        ${habitRows || `<div style="padding:16px;font-size:13px;color:var(--ink-soft);text-align:center;">${(viewIsCustom && !dayLocked) ? "Custom day — add your tasks below with ＋" : "No tasks for this day"}</div>`}
+        ${habitRows || `<div style="padding:16px;font-size:13px;color:var(--ink-soft);text-align:center;">${dayLocked ? "No tasks for this day" : (viewIsCustom ? "Custom day — add your tasks below with ＋" : "No habits in your " + (viewMode==="holiday"?"Holiday":"College") + " list yet — turn on ✏️ Editing habits to add some")}</div>`}
       </div>
 
       ${(S.editMode || (viewIsCustom && !dayLocked)) ? `
@@ -1337,7 +1344,7 @@ function renderMain(){
             ${timeInputHTML("new-habit-end", "", "to (optional)")}
           </div>
           <div style="display:flex;gap:8px;">
-            <input id="new-habit-input" type="text" placeholder="${viewIsCustom ? "Add a task" : `Add a Default habit (${getDayType(viewDate)} list)`}" onkeydown="if(event.key==='Enter'){addHabit('${listId}')}" />
+            <input id="new-habit-input" type="text" placeholder="${viewIsCustom ? "Add a task" : `Add a ${viewMode==="holiday"?"Holiday":"College"} habit (saved for every ${viewMode==="holiday"?"holiday":"college day"})`}" onkeydown="if(event.key==='Enter'){addHabit('${listId}')}" />
             <button class="btn" onclick="addHabit('${listId}')" style="flex-shrink:0;">＋</button>
           </div>
         </div>
