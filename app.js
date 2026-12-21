@@ -3,40 +3,40 @@
 const MONTH_NAMES = ["January","February","March","April","May","June","July","August","September","October","November","December"];
 
 const DEFAULT_WEEKDAY_HABITS = [
-  { id: "wd3_1", name: "5:00 AM — 🌅 Wake up" },
-  { id: "wd3_2", name: "5:00–6:30 AM — 🤖 AI/ML ⭐⭐⭐" },
-  { id: "wd3_3", name: "6:30–8:00 AM — 📚 Semester Studies ⭐⭐ + Get ready + Breakfast" },
-  { id: "wd3_4", name: "8:00–9:00 AM — 🚌 Travel → English / ML videos / Revision" },
-  { id: "wd3_5", name: "9:00 AM–5:00 PM — 🎓 College → Classes + Semester Studies" },
-  { id: "wd3_6", name: "5:00–6:00 PM — 🚌 Travel → English / Revision" },
-  { id: "wd3_7", name: "6:00–6:30 PM — 💻 Project ⭐" },
-  { id: "wd3_8", name: "6:30–8:00 PM — 🧠 DSA ⭐" },
-  { id: "wd3_9", name: "8:00–8:30 PM — 🍽️ Dinner" },
-  { id: "wd3_10", name: "8:30–9:30 PM — 🎯 Aptitude" },
-  { id: "wd3_11", name: "9:30–11:30 PM — 🤖 AI/ML ⭐⭐⭐" },
-  { id: "wd3_12", name: "11:30 PM–12:30 AM — 🔬 Tech/ML Research ⭐" },
-  { id: "wd3_13", name: "12:30–1:00 AM — 📝 Personal tasks / whatever you need" },
-  { id: "wd3_14", name: "1:00–5:00 AM — 😴 Sleep" },
+  { id: "wd3_1", name: "🌅 Wake up", start: "05:00", end: "" },
+  { id: "wd3_2", name: "🤖 AI/ML ⭐⭐⭐", start: "05:00", end: "06:30" },
+  { id: "wd3_3", name: "📚 Semester Studies ⭐⭐ + Get ready + Breakfast", start: "06:30", end: "08:00" },
+  { id: "wd3_4", name: "🚌 Travel → English / ML videos / Revision", start: "08:00", end: "09:00" },
+  { id: "wd3_5", name: "🎓 College → Classes + Semester Studies", start: "09:00", end: "17:00" },
+  { id: "wd3_6", name: "🚌 Travel → English / Revision", start: "17:00", end: "18:00" },
+  { id: "wd3_7", name: "💻 Project ⭐", start: "18:00", end: "18:30" },
+  { id: "wd3_8", name: "🧠 DSA ⭐", start: "18:30", end: "20:00" },
+  { id: "wd3_9", name: "🍽️ Dinner", start: "20:00", end: "20:30" },
+  { id: "wd3_10", name: "🎯 Aptitude", start: "20:30", end: "21:30" },
+  { id: "wd3_11", name: "🤖 AI/ML ⭐⭐⭐", start: "21:30", end: "23:30" },
+  { id: "wd3_12", name: "🔬 Tech/ML Research ⭐", start: "23:30", end: "00:30" },
+  { id: "wd3_13", name: "📝 Personal tasks / whatever you need", start: "00:30", end: "01:00" },
+  { id: "wd3_14", name: "😴 Sleep", start: "01:00", end: "05:00" },
 ];
 const DEFAULT_WEEKEND_HABITS = [
-  { id: "we3_1", name: "7:00 AM — 🌅 Wake up" },
-  { id: "we3_2", name: "7:00–8:00 AM — 🙏 Prayer + Freshen up + Breakfast + Get ready" },
-  { id: "we3_3", name: "8:00–10:00 AM — 🤖 AI/ML ⭐⭐⭐ → Learning + Coding + Practice" },
-  { id: "we3_4", name: "10:00–10:30 AM — 💻 Project ⭐" },
-  { id: "we3_5", name: "10:30 AM–12:00 PM — 🧠 DSA ⭐⭐ → Concepts + Coding Problems" },
-  { id: "we3_6", name: "12:00–1:00 PM — 🎯 Aptitude → Practice + Shortcuts" },
-  { id: "we3_7", name: "1:00–2:00 PM — 🍽️ Lunch + Personal time" },
-  { id: "we3_8", name: "2:00–3:30 PM — 📚 Semester Studies ⭐⭐ → Subjects + Notes" },
-  { id: "we3_9", name: "3:30–5:00 PM — 🤖 AI/ML ⭐⭐⭐ → Hands-on Practice" },
-  { id: "we3_10", name: "5:00–6:00 PM — 🔬 Tech/ML Research ⭐ → Papers + New Technologies + Industry Trends" },
-  { id: "we3_11", name: "6:00–7:00 PM — 💻 Project ⭐" },
-  { id: "we3_12", name: "7:00–7:30 PM — 🧠 DSA → Coding Practice" },
-  { id: "we3_13", name: "7:30–8:00 PM — 🍽️ Dinner" },
-  { id: "we3_14", name: "8:00–10:00 PM — 🤖 AI/ML ⭐⭐⭐ → Deep Learning / Advanced ML / Projects" },
-  { id: "we3_15", name: "10:00–11:00 PM — 📚 Semester Studies → Revision / Pending Work" },
-  { id: "we3_16", name: "11:00 PM–12:00 AM — 🔬 Tech/ML Research / AI News" },
-  { id: "we3_17", name: "12:00–1:00 AM — 🤖 AI/ML → Practice / Portfolio" },
-  { id: "we3_18", name: "1:00–7:00 AM — 😴 Sleep" },
+  { id: "we3_1", name: "🌅 Wake up", start: "07:00", end: "" },
+  { id: "we3_2", name: "🙏 Prayer + Freshen up + Breakfast + Get ready", start: "07:00", end: "08:00" },
+  { id: "we3_3", name: "🤖 AI/ML ⭐⭐⭐ → Learning + Coding + Practice", start: "08:00", end: "10:00" },
+  { id: "we3_4", name: "💻 Project ⭐", start: "10:00", end: "10:30" },
+  { id: "we3_5", name: "🧠 DSA ⭐⭐ → Concepts + Coding Problems", start: "10:30", end: "12:00" },
+  { id: "we3_6", name: "🎯 Aptitude → Practice + Shortcuts", start: "12:00", end: "13:00" },
+  { id: "we3_7", name: "🍽️ Lunch + Personal time", start: "13:00", end: "14:00" },
+  { id: "we3_8", name: "📚 Semester Studies ⭐⭐ → Subjects + Notes", start: "14:00", end: "15:30" },
+  { id: "we3_9", name: "🤖 AI/ML ⭐⭐⭐ → Hands-on Practice", start: "15:30", end: "17:00" },
+  { id: "we3_10", name: "🔬 Tech/ML Research ⭐ → Papers + New Technologies + Industry Trends", start: "17:00", end: "18:00" },
+  { id: "we3_11", name: "💻 Project ⭐", start: "18:00", end: "19:00" },
+  { id: "we3_12", name: "🧠 DSA → Coding Practice", start: "19:00", end: "19:30" },
+  { id: "we3_13", name: "🍽️ Dinner", start: "19:30", end: "20:00" },
+  { id: "we3_14", name: "🤖 AI/ML ⭐⭐⭐ → Deep Learning / Advanced ML / Projects", start: "20:00", end: "22:00" },
+  { id: "we3_15", name: "📚 Semester Studies → Revision / Pending Work", start: "22:00", end: "23:00" },
+  { id: "we3_16", name: "🔬 Tech/ML Research / AI News", start: "23:00", end: "00:00" },
+  { id: "we3_17", name: "🤖 AI/ML → Practice / Portfolio", start: "00:00", end: "01:00" },
+  { id: "we3_18", name: "😴 Sleep", start: "01:00", end: "07:00" },
 ];
 const THOUGHTS = [
   "Never give up on yourself.",
@@ -767,6 +767,61 @@ const LS = {
   del(key){ try{ localStorage.removeItem(key); }catch(e){} },
 };
 
+
+/* ---------- timing helpers ---------- */
+/* Older habits had the time typed inside the name ("5:00–6:30 AM — 🤖 AI/ML").
+   This moves it into the separate start/end fields; habits without a time just get empty ones. */
+function splitTiming(h){
+  if (!h || h.start !== undefined || h.end !== undefined) return h;
+  const m = String(h.name).match(/^\s*(\d{1,2}):(\d{2})\s*(AM|PM)?\s*(?:[–-]\s*(\d{1,2}):(\d{2})\s*(AM|PM)?)?\s*[—-]\s*(.+)$/i);
+  if (!m) return { ...h, start: "", end: "" };
+  const to24 = (hh, mm, ap) => {
+    let H = parseInt(hh, 10) % 12;
+    if (ap.toUpperCase() === "PM") H += 12;
+    return String(H).padStart(2, "0") + ":" + mm;
+  };
+  const ap1 = m[3] || m[6];
+  const ap2 = m[6] || m[3];
+  if (!ap1) return { ...h, start: "", end: "" };
+  return { ...h, name: m[7].trim(), start: to24(m[1], m[2], ap1), end: m[4] ? to24(m[4], m[5], ap2) : "" };
+}
+function fmt12(t){
+  if(!t) return "";
+  const [H, M] = t.split(":").map(Number);
+  return `${H % 12 || 12}:${String(M).padStart(2, "0")} ${H >= 12 ? "PM" : "AM"}`;
+}
+function timingHTML(h){
+  if(h.start && h.end) return `<div style="font-weight:600;">${fmt12(h.start)}</div><div style="font-size:11px;">to ${fmt12(h.end)}</div>`;
+  if(h.start || h.end) return `<div style="font-weight:600;">${fmt12(h.start || h.end)}</div>`;
+  return `<span style="opacity:0.4;">—</span>`;
+}
+/* type="time" opens the phone's own clock / alarm-style picker, so nothing has to be typed */
+function timeInputHTML(id, value, label){
+  return `<div style="flex:1;min-width:130px;">
+    <div style="font-size:11px;font-weight:600;color:var(--ink-soft);margin-bottom:3px;">${label}</div>
+    <div style="display:flex;gap:4px;align-items:center;">
+      <input id="${id}" type="time" value="${esc(value || "")}" style="flex:1;min-width:0;" />
+      <span onclick="document.getElementById('${id}').value=''" title="Clear time" style="cursor:pointer;color:var(--ink-soft);padding:0 4px;">✕</span>
+    </div>
+  </div>`;
+}
+function editFormHTML(h, listId){
+  return `
+    <div style="flex:1;display:flex;flex-direction:column;gap:8px;min-width:0;">
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        ${timeInputHTML(`edit-start-${h.id}`, h.start, "⏰ Timing — from")}
+        ${timeInputHTML(`edit-end-${h.id}`, h.end, "to (optional)")}
+      </div>
+      <input id="edit-input-${h.id}" type="text" value="${esc(h.name)}"
+        onkeydown="if(event.key==='Enter'){commitEdit('${listId}','${h.id}')} if(event.key==='Escape'){cancelEdit()}"
+        style="font-size:14px;border:1px solid var(--gold);border-radius:6px;padding:6px 8px;" />
+      <div style="display:flex;gap:8px;">
+        <button class="btn" onclick="commitEdit('${listId}','${h.id}')" style="font-weight:600;">Save</button>
+        <button class="btn" onclick="cancelEdit()">Cancel</button>
+      </div>
+    </div>`;
+}
+
 /* ---------- state ---------- */
 const today = new Date(); today.setHours(0,0,0,0);
 const todayKey = dateKey(today);
@@ -831,6 +886,16 @@ if (LS.get("streko_schedule_version", 1) < SCHEDULE_VERSION) {
   LS.set("streko_schedule_version", SCHEDULE_VERSION);
 }
 
+
+/* One-time migration: pull the times out of habit names saved before the Timing column existed. */
+if (!LS.get("streko_timing_v1", false)) {
+  S.habits = { weekday: (S.habits.weekday || []).map(splitTiming), weekend: (S.habits.weekend || []).map(splitTiming) };
+  saveHabits();
+  S.customTasks = Object.fromEntries(Object.entries(S.customTasks).map(([k, v]) => [k, (v || []).map(splitTiming)]));
+  saveCustomTasks();
+  LS.set("streko_timing_v1", true);
+}
+
 function saveHabits(){ LS.set("streko_habits", S.habits); }
 function saveLogs(){ LS.set("streko_logs", S.logs); }
 function saveDayModes(){ LS.set("streko_day_modes", S.dayModes); }
@@ -871,7 +936,10 @@ function addHabit(list){
   const name = input ? input.value.trim() : "";
   if(!name) return;
   const id = `${list}-${Date.now()}`;
-  updateList(list, arr => [...arr, { id, name }]);
+  let start = (document.getElementById("new-habit-start") || {}).value || "";
+  let end = (document.getElementById("new-habit-end") || {}).value || "";
+  if(!start && end){ start = end; end = ""; }
+  updateList(list, arr => [...arr, { id, name, start, end }]);
   render();
   const again = document.getElementById("new-habit-input");
   if(again) again.focus();
@@ -885,7 +953,10 @@ function commitEdit(type, id){
   const input = document.getElementById(`edit-input-${id}`);
   const trimmed = input ? input.value.trim() : "";
   if(trimmed){
-    updateList(type, arr => arr.map(h=> h.id===id ? {...h, name:trimmed} : h));
+    let start = (document.getElementById(`edit-start-${id}`) || {}).value || "";
+    let end = (document.getElementById(`edit-end-${id}`) || {}).value || "";
+    if(!start && end){ start = end; end = ""; }
+    updateList(type, arr => arr.map(h=> h.id===id ? {...h, name:trimmed, start, end} : h));
   }
   S.editingHabitId = null;
   render();
@@ -1166,12 +1237,9 @@ function renderMain(){
         <div ${checkboxAttr} style="width:20px;height:20px;border-radius:6px;border:1.5px solid ${boxBorder};background:${boxBg};display:flex;align-items:center;justify-content:center;flex-shrink:0;${checkboxCursor}">
           ${boxMark ? `<span style="color:#fff;font-size:12px;">${boxMark}</span>` : ""}
         </div>
-        ${isEditingThis ? `
-          <input id="edit-input-${h.id}" type="text" value="${esc(h.name)}"
-            onkeydown="if(event.key==='Enter'){commitEdit('${listId}','${h.id}')} if(event.key==='Escape'){cancelEdit()}"
-            onblur="commitEdit('${listId}','${h.id}')"
-            style="flex:1;font-size:14px;border:1px solid var(--gold);border-radius:6px;padding:4px 8px;" />
-        ` : `
+        ${isEditingThis ? editFormHTML(h, listId) : `
+          <div ${labelAttr} style="width:92px;flex-shrink:0;font-size:13px;line-height:1.3;${labelCursor}${labelColor}">${timingHTML(h)}</div>
+          <div style="align-self:stretch;width:1px;background:var(--line);margin:-12px 0;flex-shrink:0;"></div>
           <div ${labelAttr} style="flex:1;font-size:14px;${labelCursor}${labelColor}">${esc(h.name)}</div>
         `}
         ${S.editMode && !isEditingThis ? `
@@ -1180,6 +1248,16 @@ function renderMain(){
         ` : ""}
       </div>`;
   });
+
+  if(habitRows){
+    habitRows = `
+      <div style="display:flex;align-items:center;gap:12px;padding:6px 4px;border-bottom:1.5px solid rgba(150,110,50,0.4);font-size:11px;font-weight:700;letter-spacing:0.6px;text-transform:uppercase;color:var(--ink-soft);">
+        <div style="width:20px;flex-shrink:0;"></div>
+        <div style="width:92px;flex-shrink:0;">Timing</div>
+        <div style="width:1px;flex-shrink:0;"></div>
+        <div style="flex:1;">Habit</div>
+      </div>` + habitRows;
+  }
 
   return `
     ${topDecorSVG()}
@@ -1253,9 +1331,15 @@ function renderMain(){
       </div>
 
       ${(S.editMode || (viewIsCustom && !dayLocked)) ? `
-        <div style="display:flex;gap:8px;margin-top:8px;">
-          <input id="new-habit-input" type="text" placeholder="${viewIsCustom ? "Add a task" : `Add a Default habit (${getDayType(viewDate)} list)`}" onkeydown="if(event.key==='Enter'){addHabit('${listId}')}" />
-          <button class="btn" onclick="addHabit('${listId}')" style="flex-shrink:0;">＋</button>
+        <div class="card" style="margin-top:8px;padding:10px;display:flex;flex-direction:column;gap:8px;">
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            ${timeInputHTML("new-habit-start", "", "⏰ Timing — from")}
+            ${timeInputHTML("new-habit-end", "", "to (optional)")}
+          </div>
+          <div style="display:flex;gap:8px;">
+            <input id="new-habit-input" type="text" placeholder="${viewIsCustom ? "Add a task" : `Add a Default habit (${getDayType(viewDate)} list)`}" onkeydown="if(event.key==='Enter'){addHabit('${listId}')}" />
+            <button class="btn" onclick="addHabit('${listId}')" style="flex-shrink:0;">＋</button>
+          </div>
         </div>
       ` : ""}
     </div>
